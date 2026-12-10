@@ -9,13 +9,89 @@ som kundesenteret kan søke i og en chatbot kan svare ut fra.
 
 ## Oppstart
 
-Krever Docker Desktop (eller Docker Engine med Compose).
+Prototypen kjører i Docker. Da trenger du ikke installere Python, PostgreSQL eller noe annet,
+bare Docker (og git hvis du vil hente koden med `git clone`). Trinnene under går fra en maskin
+uten noe installert til en kjørende demo.
+
+### 1. Installer Docker (første gang)
+
+Hopp over dette steget hvis `docker compose version` allerede virker i terminalen.
+
+**macOS og Windows:** Installer Docker Desktop. Det er gratis for utdanning og personlig bruk.
+
+1. Last ned Docker Desktop fra https://www.docker.com/products/docker-desktop/.
+   - **Mac:** velg riktig brikke. Sjekk under Apple-menyen → *Om denne Macen*: «Apple M1/M2/M3/M4» betyr
+     *Apple Silicon*, «Intel» betyr *Intel chip*.
+   - **Windows:** velg *Windows – AMD64* (de fleste PC-er). La «Use WSL 2» være huket av under
+     installasjonen.
+2. Installer:
+   - **Mac:** åpne `.dmg`-filen og dra Docker-ikonet over i *Programmer*.
+   - **Windows:** kjør installasjonsfilen og start PC-en på nytt når du blir bedt om det.
+     Ber Windows deg oppdatere WSL, åpne PowerShell og kjør `wsl --update`.
+3. Start Docker Desktop fra *Programmer* (Mac) eller Start-menyen (Windows). Godta vilkårene.
+   Innlogging kan hoppes over (*Skip*).
+4. Vent til Docker Desktop sier at den kjører (hvalen i menylinjen eller oppgavelinjen slutter å
+   bevege seg).
+
+**Linux:** Installer Docker Engine med Compose-tillegget etter oppskriften for din distribusjon på
+https://docs.docker.com/engine/install/. (Docker Desktop for Linux går også.)
+
+Sjekk at alt virker. Åpne en terminal (Mac: *Terminal*, Windows: *PowerShell*) og kjør:
+
+```sh
+docker --version
+docker compose version
+```
+
+Begge skal skrive ut et versjonsnummer. Får du en feil som «Cannot connect to the Docker daemon»,
+er Docker Desktop ikke startet ennå.
+
+> **Docker Desktop må være startet** hver gang du skal kjøre prototypen. Den bruker ca. 4 GB
+> minne, så lukk gjerne tunge programmer først.
+
+### 2. Hent koden
+
+Koden ligger på https://github.com/MGumpen/jdd. Velg ett av alternativene.
+
+**Med git (anbefalt):**
+
+```sh
+git clone https://github.com/MGumpen/jdd.git
+cd jdd
+```
+
+Har du ikke git? Sjekk med `git --version`.
+- **Mac:** kjører du `git --version` uten git, spør macOS om å installere «utviklerverktøy for
+  kommandolinjen». Trykk *Installer* og kjør `git clone` på nytt etterpå.
+- **Windows:** last ned og installer Git fra https://git-scm.com/downloads/win (standardvalgene
+  holder). Lukk og åpne PowerShell på nytt etterpå.
+- **Linux:** installer pakken `git`, f.eks. `sudo apt install git`.
+
+**Uten git:** Gå til https://github.com/MGumpen/jdd, trykk den grønne knappen **Code** →
+**Download ZIP**, og pakk ut filen. Mappen heter da `jdd-main`. Gå inn i den i terminalen, f.eks.
+`cd Downloads/jdd-main`.
+
+Senere oppdateringer henter du med `git pull` i prosjektmappen (bare med git). Kjør deretter
+`docker compose up --build` på nytt.
+
+### 3. Start prototypen
+
+Sørg for at Docker Desktop kjører. Stå i prosjektmappen (den du kom til med `cd` over, der denne
+filen ligger) og kjør:
 
 ```sh
 cp .env.example .env               # 1. innstillinger (kan brukes uendret)
 docker compose up --build          # 2. starter alle tjenestene
 docker compose run --rm seed       # 3. i et nytt terminalvindu: sender 10 testeposter
 ```
+
+Første gang tar steg 2 noen minutter, fordi Docker laster ned og bygger alt som trengs. Neste gang
+går det på sekunder. Tjenestene er klare når loggen slutter å rulle og du ser
+`Application startup complete`. La dette terminalvinduet stå åpent, og åpne et nytt (i samme
+mappe) for steg 3.
+
+På Windows virker kommandoene i PowerShell. Bruker du den gamle ledeteksten (`cmd`), skriv
+`copy .env.example .env` i stedet for `cp`.
 
 Åpne deretter:
 
